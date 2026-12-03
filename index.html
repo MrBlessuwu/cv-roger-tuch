@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f0df">
+  <meta name="description" content="Portafolio personal de Roger Adán Tuch Tzoy: informática, experiencia técnica y arte digital.">
+  <title>Roger Tuch | Portafolio personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f7f0df;
+      --vanilla: #fffaf0;
+      --sand: #e8d7b8;
+      --caramel: #b88a61;
+      --brown: #80563c;
+      --chocolate: #4d392d;
+      --muted: #806f60;
+      --line: rgba(105, 75, 52, .18);
+      --shadow: 0 14px 35px rgba(91, 62, 39, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--chocolate);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(232,215,184,.42), transparent 24rem),
+        radial-gradient(circle at 95% 35%, rgba(184,138,97,.10), transparent 22rem),
+        var(--cream);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247,240,223,.91); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+    .brand span { color: var(--caramel); }
+    .nav-links { display: flex; align-items: center; gap: 23px; }
+    .nav-links a { font-size: .9rem; text-decoration: none; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--brown); }
+    .menu-button { display: none; border: 1px solid var(--line); color: var(--chocolate); background: var(--vanilla); border-radius: 12px; padding: 9px 12px; font: inherit; }
+    .hero { padding: 78px 0 62px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 48px; }
+    .eyebrow { color: var(--brown); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 { font: 700 clamp(2.6rem, 6vw, 5rem)/1.04 "Playfair Display", serif; margin: 14px 0 20px; letter-spacing: -.035em; }
+    h1 span { color: var(--brown); }
+    .lead { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1px solid var(--brown); transition: transform .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .button.primary { background: var(--brown); color: white; }
+    .button.secondary { color: var(--brown); background: rgba(255,250,240,.55); }
+    .portrait-card { position: relative; background: var(--sand); padding: 15px; border-radius: 44% 44% 25px 25px; box-shadow: var(--shadow); transform: rotate(2deg); }
+    .portrait-placeholder { min-height: 340px; border-radius: 42% 42% 17px 17px; background: linear-gradient(145deg,#e4cda8,#c39a70); display: grid; place-items: center; text-align: center; padding: 25px; color: #694a34; }
+    .portrait-placeholder strong { display: block; font: 600 1.3rem "Playfair Display",serif; }
+    .portrait-placeholder small { display: block; margin-top: 8px; }
+    .sticker { position: absolute; right: -18px; bottom: 25px; background: var(--vanilla); border: 1px solid var(--line); border-radius: 16px; padding: 11px 15px; box-shadow: var(--shadow); font-size: .83rem; transform: rotate(-5deg); }
+    section { padding: 55px 0; }
+    .section-heading { margin-bottom: 27px; }
+    .section-heading h2 { font: 700 clamp(1.9rem, 4vw, 2.8rem) "Playfair Display", serif; margin: 8px 0; }
+    .section-heading p { color: var(--muted); max-width: 650px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel, .skill-card, .experience-card, .education-card, .art-card, .contact-card {
+      background: rgba(255,250,240,.78); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .panel { padding: 27px; }
+    .panel p { margin-top: 0; color: var(--muted); }
+    .quick-facts { display: grid; gap: 13px; }
+    .fact { padding: 16px 18px; border-radius: 16px; background: rgba(232,215,184,.42); }
+    .fact b { display: block; font-size: .82rem; color: var(--brown); text-transform: uppercase; letter-spacing: .07em; }
+    .fact span { font-weight: 600; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill-card { padding: 22px; }
+    .skill-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--sand); color: var(--brown); font-size: 1.2rem; }
+    .skill-card h3 { margin: 15px 0 8px; font-size: 1.08rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .art-card { overflow: hidden; }
+    .art-placeholder { aspect-ratio: 4 / 5; display: grid; place-items: center; padding: 22px; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg,#f0e4cc,#f0e4cc 12px,#f6eddd 12px,#f6eddd 24px); }
+    .art-placeholder span { display: block; font-size: 2rem; margin-bottom: 8px; }
+    .art-caption { padding: 15px 17px 17px; }
+    .art-caption b { display: block; }
+    .art-caption small { color: var(--muted); }
+    .hint { color: var(--muted); font-size: .88rem; margin-top: 16px; }
+    .timeline { display: grid; gap: 16px; }
+    .experience-card, .education-card { padding: 23px 25px; }
+    .experience-card h3, .education-card h3 { margin: 0 0 5px; }
+    .meta { color: var(--brown); font-weight: 600; font-size: .88rem; }
+    .experience-card ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .contact-card { padding: 25px; }
+    .contact-links { display: grid; gap: 12px; margin-top: 16px; }
+    .contact-links a { color: var(--brown); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    footer { padding: 28px 0 38px; text-align: center; color: var(--muted); font-size: .86rem; }
+    .divider { height: 1px; background: var(--line); margin: 10px 0 0; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .portrait-card { max-width: 360px; margin: 10px auto 0; width: 85%; }
+      .cards-3 { grid-template-columns: repeat(2,1fr); }
+      .gallery { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 520px); }
+      .nav { min-height: 64px; }
+      .menu-button { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--cream); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 53px 0 35px; }
+      section { padding: 42px 0; }
+      .cards-3, .gallery, .education-grid { grid-template-columns: 1fr; }
+      .art-placeholder { aspect-ratio: 5 / 4; }
+      .panel, .skill-card, .experience-card, .education-card, .contact-card { padding: 20px; }
+      .sticker { right: -10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">ROGER<span>.</span></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menú ☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#arte">Arte</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Portafolio personal · Guatemala</div>
+          <h1>Hola, soy<br><span>Roger Tuch.</span></h1>
+          <p class="lead">Me interesan la tecnología, el aprendizaje constante y la creatividad. Aquí comparto un poco de mi experiencia, mis habilidades y mi trabajo artístico.</p>
+          <div class="actions">
+            <a class="button primary" href="#arte">Ver mi arte</a>
+            <a class="button secondary" href="cv-roger.pdf" target="_blank" rel="noopener">Ver currículum PDF ↗</a>
+          </div>
+        </div>
+        <div class="portrait-card">
+          <!-- Para añadir tu foto: reemplaza este bloque por <img src="assets/roger.jpg" alt="Retrato de Roger Tuch"> -->
+          <div class="portrait-placeholder">
+            <div><strong>Un espacio para tu fotografía</strong><small>Guarda tu imagen como <b>assets/roger.jpg</b> y sigue la indicación del HTML.</small></div>
+          </div>
+          <div class="sticker">✦ Tecnología + creatividad</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Un poco sobre mí</div><h2>Curioso por naturaleza.</h2></div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>Soy bachiller en Ciencias y Letras con orientación en Computación. He cursado estudios de Ingeniería en Sistemas en la Universidad de San Carlos de Guatemala y cuento con experiencia práctica en mantenimiento preventivo de equipos, registro de datos y apoyo en procesos técnicos.</p>
+            <p>También disfruto dibujar, crear ilustraciones digitales y pintar cuadros. Me gusta aprender herramientas y procedimientos nuevos; puedo adaptarme a distintas tareas y colaborar para alcanzar objetivos en equipo.</p>
+            <p>Actualmente busco una oportunidad laboral de tiempo completo en la que pueda aportar, aprender y seguir desarrollando mis capacidades.</p>
+          </div>
+          <div class="quick-facts">
+            <div class="fact"><b>Ubicación</b><span>Villa Nueva, Guatemala</span></div>
+            <div class="fact"><b>Intereses</b><span>Informática · Arte digital · Pintura</span></div>
+            <div class="fact"><b>Disponibilidad</b><span>Tiempo completo</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Lo que puedo aportar</div><h2>Habilidades e intereses.</h2><p>Una combinación de conocimientos informáticos, experiencia práctica y creatividad.</p></div>
+        <div class="cards-3">
+          <article class="skill-card"><div class="skill-icon">⌘</div><h3>Informática</h3><p>Conocimientos generales de computación, mantenimiento preventivo básico y actualización de equipos.</p></article>
+          <article class="skill-card"><div class="skill-icon">▤</div><h3>Ofimática y datos</h3><p>Microsoft Office, Excel, digitación, registro y organización de información.</p></article>
+          <article class="skill-card"><div class="skill-icon">✎</div><h3>Arte e ilustración</h3><p>Dibujo, ilustración digital y pintura tradicional en lienzo.</p></article>
+          <article class="skill-card"><div class="skill-icon">✿</div><h3>Adaptabilidad</h3><p>Disposición para aprender nuevos procedimientos y desempeñarme en diferentes tareas.</p></article>
+          <article class="skill-card"><div class="skill-icon">◎</div><h3>Trabajo en equipo</h3><p>Responsabilidad, organización y colaboración en actividades y procesos.</p></article>
+          <article class="skill-card"><div class="skill-icon">文</div><h3>Idiomas</h3><p>Español nativo. Inglés en formación en CALUSAC; conversación sobre temas cotidianos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="arte">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Mi lado creativo</div><h2>Galería de arte.</h2><p>Un espacio para reunir ilustraciones digitales, dibujos y pinturas. Estas piezas muestran mi proceso y mis intereses creativos.</p></div>
+        <div class="gallery">
+          <article class="art-card"><div class="art-placeholder"><div><span>✧</span><b>Obra 01</b><br>Coloca aquí tu ilustración digital</div></div><div class="art-caption"><b>Ilustración digital</b><small>Personajes · Diseño · Color</small></div></article>
+          <article class="art-card"><div class="art-placeholder"><div><span>✿</span><b>Obra 02</b><br>Coloca aquí tu dibujo</div></div><div class="art-caption"><b>Dibujo</b><small>Boceto · Anatomía · Expresión</small></div></article>
+          <article class="art-card"><div class="art-placeholder"><div><span>❀</span><b>Obra 03</b><br>Coloca aquí una fotografía de tu cuadro</div></div><div class="art-caption"><b>Pintura tradicional</b><small>Trabajo sobre lienzo</small></div></article>
+          <article class="art-card"><div class="art-placeholder"><div><span>✧</span><b>Obra 04</b><br>Coloca aquí otra pieza</div></div><div class="art-caption"><b>Estudio o experimento</b><small>Práctica y exploración</small></div></article>
+          <article class="art-card"><div class="art-placeholder"><div><span>♡</span><b>Obra 05</b><br>Coloca aquí otra pieza</div></div><div class="art-caption"><b>Proyecto personal</b><small>Arte digital</small></div></article>
+          <article class="art-card"><div class="art-placeholder"><div><span>✿</span><b>Obra 06</b><br>Coloca aquí otra pieza</div></div><div class="art-caption"><b>Selección libre</b><small>Una obra que te represente</small></div></article>
+        </div>
+        <p class="hint">Más ilustraciones y publicaciones en <a href="https://www.instagram.com/blessibidi/" target="_blank" rel="noopener">Instagram @blessibidi</a>.</p>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Experiencia práctica</div><h2>Aprender haciendo.</h2></div>
+        <div class="timeline">
+          <article class="experience-card">
+            <h3>SAVTEC – Soluciones Avanzadas de Tecnología</h3>
+            <div class="meta">Prácticas supervisadas · 300 horas · 2023</div>
+            <ul><li>Calibración y actualización de sensores diésel.</li><li>Registro y organización de datos técnicos.</li><li>Apoyo en control y supervisión de procesos.</li><li>Preparación, almacenamiento y manejo de componentes.</li></ul>
+          </article>
+          <article class="experience-card">
+            <h3>Instituto Profesional de Computación (IPC)</h3>
+            <div class="meta">Prácticas internas · 2023</div>
+            <ul><li>Actualización y limpieza de equipos informáticos.</li><li>Mantenimiento preventivo básico de hardware.</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Formación</div><h2>Estudios y aprendizaje.</h2></div>
+        <div class="education-grid">
+          <article class="education-card"><h3>Universidad de San Carlos de Guatemala</h3><div class="meta">Ingeniería en Sistemas</div><p>Segundo semestre cursado. Estudios actualmente en pausa.</p></article>
+          <article class="education-card"><h3>Instituto Profesional de Computación</h3><div class="meta">2022–2023</div><p>Bachiller en Ciencias y Letras con orientación en Computación.</p></article>
+          <article class="education-card"><h3>CALUSAC</h3><div class="meta">Inglés · último nivel en curso</div><p>Capacidad para mantener conversaciones sobre temas cotidianos.</p></article>
+          <article class="education-card"><h3>Formación complementaria</h3><div class="meta">Cursos y certificaciones</div><p>Excel aplicado a los negocios, competencias digitales e introducción al análisis de datos. Añade aquí los nombres exactos y enlaces de tus certificados.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Hablemos</div><h2>¿Trabajamos juntos?</h2><p>Estoy abierto a oportunidades laborales y a conocer nuevos proyectos. Puedes escribirme por correo o encontrarme en Instagram.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>Contacto</h3><div class="contact-links">
+            <a href="mailto:Rogert.tuch.tzoy@gmail.com">Rogert.tuch.tzoy@gmail.com</a>
+            <a href="tel:+50242378820">+502 4237-8820</a>
+            <a href="https://www.instagram.com/blessibidi/" target="_blank" rel="noopener">Instagram · @blessibidi ↗</a>
+          </div></div>
+          <div class="contact-card"><h3>Currículum</h3><p>¿Quieres conocer más sobre mi formación y experiencia? Puedes consultar mi CV en PDF.</p><a class="button primary" href="cv-roger.pdf" target="_blank" rel="noopener">Abrir currículum ↗</a><p class="hint">Recuerda subir el archivo <b>cv-roger.pdf</b> a la carpeta principal del sitio.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">Hecho con cuidado por Roger Tuch · <span id="year"></span></div></footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
